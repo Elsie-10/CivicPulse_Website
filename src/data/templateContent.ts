@@ -32,7 +32,7 @@ export const BRAND_CONFIG = {
   heroSubheadline: 'CivicPulse is a community infrastructure intelligence platform designed for Kenya. It turns citizen reports about roads, streetlights, water and waste into mapped, trackable issues that help local authorities plan and respond.',
   primaryCta: 'Explore the Platform',
   secondaryCta: 'How It Works',
-  contactEmail: '',
+  contactEmail: 'elsieoscar06@gmail.com',
 };
 
 export const APP_MODULES: AppModule[] = [
@@ -112,6 +112,13 @@ export const TEAM_MEMBERS: TeamMember[] = [
     shortBio: 'Part of the CivicPulse effort to make civic infrastructure information easier to report, understand and act on.',
     clientFocus: 'The platform brings residents, municipal teams and civil society around a clearer view of local infrastructure needs.',
     highlights: ['Resident-centered reporting', 'Ward-level planning context', 'Public accountability'], email: '',
+  },
+  {
+    id: 'winnea', name: 'Winnea', role: 'CivicPulse Team', location: 'Kenya', tenure: 'Community infrastructure',
+    imageUrl: '/src/assets/images/Winnie.jpeg',
+    shortBio: 'Contributing to a clearer connection between community infrastructure reports and local response.',
+    clientFocus: 'CivicPulse helps residents, local authorities and civil society share useful information about local infrastructure needs.',
+    highlights: ['Community reporting', 'Infrastructure issue tracking', 'Local accountability'], email: '',
   },
 ];
 

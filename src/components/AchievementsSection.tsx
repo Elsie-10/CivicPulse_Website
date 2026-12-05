@@ -12,15 +12,15 @@ export function AchievementsSection() {
       : ACHIEVEMENTS.filter((item) => item.category === filter);
 
   return (
-    <section id="achievements" className="py-20 lg:py-24 bg-white border-b border-slate-200">
+    <section id="achievements" className="py-20 lg:py-24 bg-[#0b0e14] border-b border-slate-800/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl space-y-3">
-            <p className="text-sm font-medium text-blue-700">Achievements &amp; Milestones</p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 text-balance">
+            <p className="text-sm font-medium text-blue-400">Achievements &amp; Milestones</p>
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-white text-balance">
               CivicPulse achievements
             </h2>
-            <p className="text-base text-slate-600 leading-relaxed">
+            <p className="text-base text-slate-300 leading-relaxed">
               Project milestones and achievements will be added here.
             </p>
           </div>
@@ -62,7 +62,7 @@ export function AchievementsSection() {
           {visibleItems.map((item) => (
             <article
               key={item.id}
-              className="p-6 rounded-xl bg-[#f8f9fb] border border-slate-200 flex flex-col justify-between gap-6"
+              className="p-6 rounded-xl bg-white border border-slate-200 flex flex-col justify-between gap-6"
             >
               <div className="space-y-3">
                 <p className="font-mono text-3xl font-semibold tabular-nums tracking-tight text-slate-900">
@@ -85,7 +85,7 @@ export function AchievementsSection() {
           ))}
         </div>
         {visibleItems.length === 0 && (
-          <div className="rounded-xl border border-dashed border-slate-300 bg-[#f8f9fb] px-6 py-10 text-center text-sm text-slate-600">
+          <div className="rounded-xl border border-dashed border-slate-700 bg-[#111622] px-6 py-10 text-center text-sm text-slate-300">
             Achievements and milestones will appear here.
           </div>
         )}

@@ -11,24 +11,24 @@ export function TeamSection({ onConnectWithMember }: TeamSectionProps) {
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   return (
-    <section id="team" className="py-20 lg:py-28 bg-[#f8f9fb] border-b border-slate-200">
+    <section id="team" className="py-20 lg:py-28 bg-[#0b0e14] border-b border-slate-800/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-2xl space-y-3 mb-12">
-          <p className="text-sm font-medium text-blue-700">The People Behind CivicPulse</p>
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 text-balance">
+          <p className="text-sm font-medium text-blue-400">The People Behind CivicPulse</p>
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-white text-balance">
             Building a clearer link between communities and local action.
           </h2>
-          <p className="text-base text-slate-600 leading-relaxed">
+          <p className="text-base text-slate-300 leading-relaxed">
             CivicPulse brings residents, local authorities and civil society into a shared view of infrastructure issues and response.
           </p>
         </div>
 
         {/* Team Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-start">
           {TEAM_MEMBERS.map((member) => {
             const isExpanded = expandedId === member.id;
-            const imgFailed = failedImages[member.id];
+            const imgFailed = !member.imageUrl || failedImages[member.id];
             const firstName = member.name.split(' ')[0];
 
             return (

@@ -57,14 +57,14 @@ export function SponsorsSection() {
     SPONSORS.find((s) => s.id === selectedSponsorId) ?? SPONSORS[0];
 
   return (
-    <section id="sponsors" className="py-20 lg:py-24 bg-white border-b border-slate-200">
+    <section id="sponsors" className="py-20 lg:py-24 bg-[#0b0e14] border-b border-slate-800/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl space-y-3 mb-12">
-          <p className="text-sm font-medium text-blue-700">CivicPulse Stakeholders</p>
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 text-balance">
+          <p className="text-sm font-medium text-blue-400">CivicPulse Stakeholders</p>
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-white text-balance">
             A shared effort across the civic ecosystem.
           </h2>
-          <p className="text-base text-slate-600 leading-relaxed">
+          <p className="text-base text-slate-300 leading-relaxed">
             CivicPulse is designed around the people who report, respond to and oversee local infrastructure issues.
           </p>
         </div>
@@ -81,7 +81,7 @@ export function SponsorsSection() {
                   onClick={() => setSelectedSponsorId(sponsor.id)}
                   className={`text-left p-5 rounded-xl border transition-colors flex items-center gap-4 focus-visible:outline-2 focus-visible:outline-blue-600 ${
                     active
-                      ? 'bg-[#f8f9fb] border-blue-600 shadow-sm'
+                      ? 'bg-white border-blue-600 shadow-sm'
                       : 'bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50/70'
                   }`}
                 >
@@ -100,7 +100,7 @@ export function SponsorsSection() {
           </div>
 
           {/* Right: Stakeholder overview */}
-          <div className="lg:col-span-5 bg-[#f8f9fb] border border-slate-200 rounded-xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-6 sm:p-8 flex flex-col justify-between gap-6">
             <div className="space-y-4">
               <div className="flex items-center gap-3">
                 <SponsorGeometricMark type={selectedSponsor.markType} />

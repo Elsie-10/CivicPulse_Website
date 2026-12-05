@@ -14,6 +14,7 @@ export function ContactFooter({ preselectedMember }: ContactFooterProps) {
   const [notes, setNotes] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     if (preselectedMember) {
@@ -22,7 +23,7 @@ export function ContactFooter({ preselectedMember }: ContactFooterProps) {
     }
   }, [preselectedMember]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const trimmedName = fullName.trim();
     const trimmedEmail = email.trim();
@@ -39,29 +40,61 @@ export function ContactFooter({ preselectedMember }: ContactFooterProps) {
     }
 
     setError(null);
-    setSubmitted(true);
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${BRAND_CONFIG.contactEmail}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          _replyto: trimmedEmail,
+          organization: company.trim() || 'Not provided',
+          preferred_contact: selectedContact === 'general'
+            ? 'Any available CivicPulse contact'
+            : TEAM_MEMBERS.find((member) => member.id === selectedContact)?.name ?? 'CivicPulse team',
+          message: notes.trim() || 'No message provided',
+          _subject: `New CivicPulse inquiry from ${trimmedName}`,
+        }),
+      });
+
+      const result = await response.json();
+      if (!response.ok || result.success === false || result.success === 'false') {
+        throw new Error('The email service did not accept the message.');
+      }
+
+      setSubmitted(true);
+    } catch {
+      setError('We could not send your message right now. Please try again or email us directly.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
     <>
-      <section id="contact" className="py-20 lg:py-24 bg-[#f8f9fb] border-b border-slate-200">
+      <section id="contact" className="py-20 lg:py-24 bg-[#0b0e14] border-b border-slate-800/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5 space-y-4">
-              <p className="text-sm font-medium text-blue-700">Get in Touch</p>
-              <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 text-balance">
+              <p className="text-sm font-medium text-blue-400">Get in Touch</p>
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-white text-balance">
                 Connect with CivicPulse
               </h2>
-              <p className="text-base text-slate-600 leading-relaxed">
+              <p className="text-base text-slate-300 leading-relaxed">
                 Get in touch to learn more about community infrastructure reporting, municipal response and public accountability.
               </p>
 
-              <div className="pt-4 space-y-2 text-sm text-slate-600">
+              <div className="pt-4 space-y-2 text-sm text-slate-300">
                 {BRAND_CONFIG.contactEmail && <p>
                   Direct email:{' '}
                   <a
                     href={`mailto:${BRAND_CONFIG.contactEmail}`}
-                    className="font-medium text-slate-900 hover:underline"
+                    className="font-medium text-white hover:underline"
                   >
                     {BRAND_CONFIG.contactEmail}
                   </a>
@@ -78,11 +111,11 @@ export function ContactFooter({ preselectedMember }: ContactFooterProps) {
                     Thanks for reaching out
                   </h3>
                   <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-                    Thanks, {fullName}. Please use CivicPulse's preferred contact channel to continue this conversation.
+                    Thanks, {fullName}. Your message has been submitted. We can reply to{' '}
+                    <span className="font-medium text-slate-900">{email}</span>.
                     {selectedContact !== 'general' && (
                       <>
-                        {' '}
-                        with{' '}
+                        {' '}Your selected contact is{' '}
                         <span className="font-medium text-slate-900">
                           {TEAM_MEMBERS.find((m) => m.id === selectedContact)?.name}
                         </span>
@@ -211,9 +244,10 @@ export function ContactFooter({ preselectedMember }: ContactFooterProps) {
                   <div className="flex items-center justify-end pt-1">
                     <button
                       type="submit"
-                      className="px-6 py-2.5 rounded-lg text-sm font-medium bg-blue-600 text-white hover:bg-blue-500 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-blue-600"
+                      disabled={isSubmitting}
+                      className="px-6 py-2.5 rounded-lg text-sm font-medium bg-blue-600 text-white hover:bg-blue-500 disabled:cursor-wait disabled:opacity-70 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-blue-600"
                     >
-                      Send Message
+                      {isSubmitting ? 'Sending…' : 'Send Message'}
                     </button>
                   </div>
                 </form>
@@ -223,18 +257,18 @@ export function ContactFooter({ preselectedMember }: ContactFooterProps) {
         </div>
       </section>
 
-      <footer className="bg-white py-10">
+      <footer className="bg-[#0b0e14] border-t border-slate-800/80 py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="space-y-1">
-            <p className="font-display text-base font-bold text-slate-900">
+            <p className="font-display text-base font-bold text-white">
               {BRAND_CONFIG.name}
             </p>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-400">
               Â© {new Date().getFullYear()} {BRAND_CONFIG.name}. All rights reserved.
             </p>
           </div>
 
-          <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-6 text-xs font-medium text-slate-600">
+          <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-6 text-xs font-medium text-slate-300">
             <a href="#application" className="hover:text-slate-900 transition-colors">
               Platform
             </a>

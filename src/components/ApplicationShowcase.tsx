@@ -42,16 +42,16 @@ export function ApplicationShowcase() {
   };
 
   return (
-    <section id="application" className="py-20 lg:py-28 bg-[#f8f9fb] border-b border-slate-200">
+    <section id="application" className="py-20 lg:py-28 bg-[#0b0e14] border-b border-slate-800/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl space-y-3">
-            <p className="text-sm font-medium text-blue-700">The CivicPulse Platform</p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 text-balance">
+            <p className="text-sm font-medium text-blue-400">The CivicPulse Platform</p>
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-white text-balance">
               A shared path from a local report to an accountable response.
             </h2>
-            <p className="text-base text-slate-600 leading-relaxed">
+            <p className="text-base text-slate-300 leading-relaxed">
               Explore how residents submit reports, authorities review and track issues, and communities see infrastructure needs across their wards.
             </p>
           </div>
