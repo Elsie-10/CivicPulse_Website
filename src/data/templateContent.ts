@@ -5,405 +5,122 @@ export interface AppModule {
   summary: string;
   outcome: string;
   imageUrl?: string;
-  interactiveSpecs: {
-    label: string;
-    value: string;
-    detail: string;
-  }[];
-  simulationSteps: {
-    id: string;
-    name: string;
-    duration: string;
-    statusLabel: string;
-    description: string;
-  }[];
+  interactiveSpecs: { label: string; value: string; detail: string }[];
+  simulationSteps: { id: string; name: string; duration: string; statusLabel: string; description: string }[];
 }
 
 export interface TeamMember {
-  id: string;
-  name: string;
-  role: string;
-  location: string;
-  tenure: string;
-  imageUrl: string;
-  shortBio: string;
-  clientFocus: string;
-  highlights: string[];
-  email: string;
+  id: string; name: string; role: string; location: string; tenure: string;
+  imageUrl: string; shortBio: string; clientFocus: string; highlights: string[]; email: string;
 }
 
 export interface AchievementItem {
-  id: string;
-  category: 'scale' | 'recognition';
-  metric: string;
-  title: string;
-  context: string;
-  year: string;
-  verifier: string;
+  id: string; category: 'scale' | 'recognition'; metric: string; title: string;
+  context: string; year: string; verifier: string;
 }
 
 export interface SponsorItem {
-  id: string;
-  name: string;
-  tier: string;
-  sector: string;
-  since: string;
-  summary: string;
-  jointOutcome: string;
+  id: string; name: string; tier: string; sector: string; since: string;
+  summary: string; jointOutcome: string;
   markType: 'northbridge' | 'helios' | 'kestrel' | 'vanguard' | 'nordic' | 'alderwood';
 }
 
 export const BRAND_CONFIG = {
-  name: 'Meridian',
-  // Set this to your local image path (e.g. '/logo.png' or '/src/assets/logo.png') to wrap your logo image in the interactive 3D stage
-  logoImageUrl: '/src/assets/images/CivicPulse_Logo.jpeg' as string,
-  heroHeadline: 'Precision software built for teams that ship at scale.',
-  heroSubheadline:
-    'An interactive product showcase template. Explore how our application orchestrates complex workflows, inspect real performance milestones, meet the three founders behind the platform, and see the sponsors backing our roadmap.',
-  primaryCta: 'Explore Application',
-  secondaryCta: 'Meet the Team',
-  contactEmail: 'hello@meridian-template.example',
+  name: 'CivicPulse',
+  logoImageUrl: '/src/assets/images/CivicPulse_Logo.jpeg',
+  heroHeadline: 'From community reports to coordinated civic action.',
+  heroSubheadline: 'CivicPulse is a community infrastructure intelligence platform designed for Kenya. It turns citizen reports about roads, streetlights, water and waste into mapped, trackable issues that help local authorities plan and respond.',
+  primaryCta: 'Explore the Platform',
+  secondaryCta: 'How It Works',
+  contactEmail: '',
 };
 
 export const APP_MODULES: AppModule[] = [
   {
-    id: 'workflow-engine',
-    index: '01',
-    title: 'Spatial Workflow Engine',
-    summary:
-      'Visual pipeline orchestration that turns multi-stage engineering approvals into predictable, auditable runs.',
-    outcome: 'Cuts handoff delays by 46% across distributed product teams',
-    imageUrl: '/src/assets/images/app_studio_context_1796456596533.jpg',
+    id: 'reporting', index: '01', title: 'Community Reporting Portal',
+    summary: 'Residents submit infrastructure concerns with a photo, GPS location, category and description.',
+    outcome: 'Structured, location-aware reports ready for review',
     interactiveSpecs: [
-      { label: 'Median Sync', value: '180 ms', detail: 'Global edge state propagation' },
-      { label: 'Audit Trail', value: '100%', detail: 'Immutable step-level signatures' },
-      { label: 'Concurrent Runs', value: '12,400', detail: 'Isolated execution sandboxes' },
+      { label: 'Report details', value: '4 inputs', detail: 'Photo, location, category and description' },
+      { label: 'Access', value: 'Web + mobile', detail: 'Designed for common devices' },
+      { label: 'Coverage', value: 'Civic issues', detail: 'Roads, lighting, water and waste' },
     ],
     simulationSteps: [
-      {
-        id: 'ingest',
-        name: 'Schema Ingest',
-        duration: '42 ms',
-        statusLabel: 'Validated',
-        description:
-          'Parses incoming product specs, geometry assets, and version tags without blocking active collaborators.',
-      },
-      {
-        id: 'verify',
-        name: 'Automated Gate',
-        duration: '95 ms',
-        statusLabel: 'Verified',
-        description:
-          'Runs deterministic constraint checks against client SLAs and flags regressions before review.',
-      },
-      {
-        id: 'publish',
-        name: 'Client Snapshot',
-        duration: '43 ms',
-        statusLabel: 'Ready',
-        description:
-          'Generates a shareable interactive build link with inline annotation threads for stakeholders.',
-      },
+      { id: 'capture', name: 'Describe the issue', duration: 'Step 1', statusLabel: 'Issue details', description: 'Choose an infrastructure category and describe what needs attention.' },
+      { id: 'locate', name: 'Add location', duration: 'Step 2', statusLabel: 'Georeferenced', description: 'Attach GPS coordinates so the issue can be placed on a ward-level map.' },
+      { id: 'submit', name: 'Send report', duration: 'Step 3', statusLabel: 'Ready for review', description: 'Submit a photo and report details for validation and municipal triage.' },
     ],
   },
   {
-    id: 'collaboration',
-    index: '02',
-    title: 'Role-Aware Collaboration',
-    summary:
-      'Keep architects, engineers, and external clients aligned inside one workspace with clear boundaries on who can approve or edit.',
-    outcome: 'Eliminates scattered email threads and version conflicts',
+    id: 'mapping', index: '02', title: 'Interactive GIS Map',
+    summary: 'See reported infrastructure issues across ward boundaries and spot clusters that need attention.',
+    outcome: 'A shared spatial view for civic planning and prioritization',
     interactiveSpecs: [
-      { label: 'Role Presets', value: '3 Tiers', detail: 'Architect, Contributor, Client' },
-      { label: 'Review Latency', value: '< 2 hrs', detail: 'Average client sign-off window' },
-      { label: 'History Depth', value: '365 days', detail: 'Full state rewind & diff view' },
+      { label: 'Map context', value: 'Ward level', detail: 'View issues by local area' },
+      { label: 'Issue signals', value: 'Location + type', detail: 'Understand where problems occur' },
+      { label: 'Map data', value: 'OpenStreetMap', detail: 'Geographic basemap' },
     ],
     simulationSteps: [
-      {
-        id: 'architect',
-        name: 'Architect View',
-        duration: 'Full Access',
-        statusLabel: 'Read & Write',
-        description:
-          'Configure system topology, lock baseline specifications, and assign review checkpoints.',
-      },
-      {
-        id: 'engineer',
-        name: 'Engineer View',
-        duration: 'Branch Safe',
-        statusLabel: 'Propose Changes',
-        description:
-          'Iterate on implementation modules, run live benchmarks, and submit release candidates.',
-      },
-      {
-        id: 'client',
-        name: 'Client Portal View',
-        duration: 'Curated',
-        statusLabel: 'Approve & Comment',
-        description:
-          'Inspect deliverables in plain language, test interactive prototypes, and sign off on milestones.',
-      },
+      { id: 'plot', name: 'Plot reports', duration: 'Step 1', statusLabel: 'Mapped', description: 'Display submitted infrastructure reports at their reported locations.' },
+      { id: 'cluster', name: 'Find issue clusters', duration: 'Step 2', statusLabel: 'Grouped', description: 'Group nearby duplicate reports to reveal higher-density problem areas.' },
+      { id: 'prioritize', name: 'Review by ward', duration: 'Step 3', statusLabel: 'Prioritized', description: 'Use ward-level patterns to inform maintenance planning and resource allocation.' },
     ],
   },
   {
-    id: 'telemetry-checks',
-    index: '03',
-    title: 'Deterministic Quality Checks',
-    summary:
-      'Continuous verification baked into every release cycle so teams catch edge cases before customers ever see them.',
-    outcome: '99.98% production uptime maintained across 14 global regions',
+    id: 'task-tracking', index: '03', title: 'Issue Lifecycle Tracking',
+    summary: 'Follow each issue from its initial report through verification, assignment, progress and resolution.',
+    outcome: 'Clear status history for residents and response teams',
     interactiveSpecs: [
-      { label: 'Check Coverage', value: '98.4%', detail: 'Critical user journeys covered' },
-      { label: 'False Positives', value: '< 0.2%', detail: 'Calibrated deterministic assertions' },
-      { label: 'Recovery Window', value: '14 sec', detail: 'Automated rollback threshold' },
+      { label: 'Lifecycle stages', value: '5 stages', detail: 'Reported through resolved' },
+      { label: 'Verification', value: 'Built in', detail: 'Review before assignment' },
+      { label: 'Updates', value: 'Status based', detail: 'Follow response progress' },
     ],
     simulationSteps: [
-      {
-        id: 'contrast',
-        name: 'Accessibility & Contrast',
-        duration: '18 ms',
-        statusLabel: 'WCAG AA Pass',
-        description:
-          'Verifies typography scale, keyboard focus order, and contrast ratios on every build.',
-      },
-      {
-        id: 'latency',
-        name: 'Response Budget',
-        duration: '64 ms',
-        statusLabel: 'Within 200 ms',
-        description:
-          'Benchmarks interactive frame timing and state transitions across desktop and mobile viewports.',
-      },
-      {
-        id: 'security',
-        name: 'Zero-Secret Scan',
-        duration: '31 ms',
-        statusLabel: 'Clean',
-        description:
-          'Confirms environment tokens remain isolated server-side with strict access policies enforced.',
-      },
+      { id: 'reported', name: 'Reported', duration: 'Stage 1', statusLabel: 'Submitted', description: 'A community member logs an issue with its location and supporting details.' },
+      { id: 'verified', name: 'Verified & assigned', duration: 'Stages 2–3', statusLabel: 'Under review', description: 'Teams validate the report and route it to the appropriate maintenance unit.' },
+      { id: 'resolved', name: 'Progress & resolution', duration: 'Stages 4–5', statusLabel: 'Track outcome', description: 'Record progress and mark the issue resolved when work is complete.' },
     ],
   },
   {
-    id: 'client-delivery',
-    index: '04',
-    title: 'Client Delivery Portal',
-    summary:
-      'Give prospective and active clients a transparent window into project velocity, milestones, and sponsor-backed infrastructure.',
-    outcome: '2.4x faster client onboarding from discovery to live launch',
+    id: 'accountability', index: '04', title: 'Public Accountability Dashboard',
+    summary: 'Bring response activity and infrastructure trends into view with ward-level performance summaries.',
+    outcome: 'Aggregate data to support transparency and oversight',
     interactiveSpecs: [
-      { label: 'Time to Launch', value: '14 days', detail: 'Median onboarding turnaround' },
-      { label: 'Client Retention', value: '96%', detail: 'Annual enterprise renewal rate' },
-      { label: 'Regions Served', value: '14', detail: 'North America, Europe & APAC' },
+      { label: 'Response rate', value: 'Metric', detail: 'Track action on reported issues' },
+      { label: 'Resolution time', value: 'Metric', detail: 'Review time to resolution' },
+      { label: 'Issue trends', value: 'By ward', detail: 'Identify recurring infrastructure needs' },
     ],
     simulationSteps: [
-      {
-        id: 'discovery',
-        name: 'Scope Alignment',
-        duration: 'Day 1–3',
-        statusLabel: 'Locked',
-        description:
-          'Map business outcomes, technical constraints, and deliverable checkpoints with our three leads.',
-      },
-      {
-        id: 'build',
-        name: 'Interactive Staging',
-        duration: 'Day 4–10',
-        statusLabel: 'Live Preview',
-        description:
-          'Clients interact directly with staging builds, testing workflows with real domain data.',
-      },
-      {
-        id: 'handover',
-        name: 'Production Handover',
-        duration: 'Day 11–14',
-        statusLabel: 'Deployed',
-        description:
-          'Full source documentation, team training sessions, and ongoing SLA monitoring enabled.',
-      },
+      { id: 'collect', name: 'Collect status data', duration: 'Step 1', statusLabel: 'Aggregated', description: 'Summarize the reports and issue lifecycle activity recorded in the platform.' },
+      { id: 'analyze', name: 'Review performance', duration: 'Step 2', statusLabel: 'By ward', description: 'Compare response rates, resolution times and issue patterns across wards.' },
+      { id: 'publish', name: 'Share insights', duration: 'Step 3', statusLabel: 'Transparent', description: 'Make aggregate civic infrastructure information available for public oversight.' },
     ],
   },
 ];
 
 export const TEAM_MEMBERS: TeamMember[] = [
   {
-    id: 'elena-rostova',
-    name: 'Elena Rostova',
-    role: 'Co-Founder & Chief Architect',
-    location: 'Zurich',
-    tenure: '12 yrs systems architecture',
-    imageUrl: '/src/assets/images/team_elena_rostova_1796456594549.jpg',
-    shortBio:
-      'Designs the core workflow engine and distributed state layer. Previously led platform reliability for European fintech clearing systems.',
-    clientFocus:
-      'Partners directly with client CTOs during discovery to architect resilient, zero-downtime migration plans and security compliance.',
-    highlights: [
-      'Architected 14-region active-active sync topology',
-      'Lead author on ISO/IEC 27001 certification framework',
-      'Advises enterprise engineering teams on modular scaling',
-    ],
-    email: 'elena@meridian-template.example',
+    id: 'dan', name: 'Dan', role: 'CivicPulse Team', location: 'Kenya', tenure: 'Community infrastructure',
+    imageUrl: '/src/assets/images/Dan.png',
+    shortBio: 'Working to connect community infrastructure reports with clearer municipal response.',
+    clientFocus: 'CivicPulse is designed to support residents, local authorities and civil society with shared, actionable issue information.',
+    highlights: ['Community infrastructure reporting', 'Geographic issue mapping', 'Transparent issue tracking'], email: '',
   },
   {
-    id: 'marcus-chen',
-    name: 'Marcus Chen',
-    role: 'Co-Founder & Head of Engineering',
-    location: 'San Francisco',
-    tenure: '10 yrs product & WebGL',
-    imageUrl: '/src/assets/images/team_marcus_chen_1796456596098.jpg',
-    shortBio:
-      'Leads application engineering and real-time 3D visualization. Focused on keeping complex interfaces responsive under heavy workloads.',
-    clientFocus:
-      'Works side-by-side with client product teams to craft interactive workflows, sub-200ms UI responsiveness, and accessible frontends.',
-    highlights: [
-      'Built custom WebGL & spatial canvas rendering pipeline',
-      'Reduced median bundle payload by 58% in 2026 release',
-      'Maintains open-source TypeScript geometry utilities',
-    ],
-    email: 'marcus@meridian-template.example',
-  },
-  {
-    id: 'david-okafor',
-    name: 'David Okafor',
-    role: 'Director of Client Strategy',
-    location: 'London',
-    tenure: '11 yrs enterprise delivery',
-    imageUrl: '/src/assets/images/team_david_okafor_1796456595169.jpg',
-    shortBio:
-      'Guides organizations from initial evaluation through production launch, ensuring measurable business ROI and sponsor alignment.',
-    clientFocus:
-      'Serves as primary executive point of contact for new clients—translating operational goals into concrete 14-day launch roadmaps.',
-    highlights: [
-      '96% annual retention across 60+ enterprise deployments',
-      'Structured strategic co-development programs with 6 sponsors',
-      'Hosts quarterly executive architecture briefings',
-    ],
-    email: 'david@meridian-template.example',
+    id: 'elsie', name: 'Elsie', role: 'CivicPulse Team', location: 'Kenya', tenure: 'Community infrastructure',
+    imageUrl: '/src/assets/images/Elsie.jpeg',
+    shortBio: 'Part of the CivicPulse effort to make civic infrastructure information easier to report, understand and act on.',
+    clientFocus: 'The platform brings residents, municipal teams and civil society around a clearer view of local infrastructure needs.',
+    highlights: ['Resident-centered reporting', 'Ward-level planning context', 'Public accountability'], email: '',
   },
 ];
 
-export const ACHIEVEMENTS: AchievementItem[] = [
-  {
-    id: 'uptime',
-    category: 'scale',
-    metric: '99.98%',
-    title: 'Verified Production Uptime',
-    context: 'Sustained across 14 global availability zones over the trailing 12 months with automated failover.',
-    year: '2026',
-    verifier: 'Independent SLA Audit',
-  },
-  {
-    id: 'workspaces',
-    category: 'scale',
-    metric: '42,000+',
-    title: 'Active Team Workspaces',
-    context: 'Engineering, design, and operations teams running daily approval pipelines on the platform.',
-    year: '2026',
-    verifier: 'Platform Telemetry',
-  },
-  {
-    id: 'latency',
-    category: 'scale',
-    metric: '180 ms',
-    title: 'Median Global State Sync',
-    context: 'End-to-end propagation latency between distributed contributors across North America, Europe, and APAC.',
-    year: '2026',
-    verifier: 'Edge Benchmark Suite',
-  },
-  {
-    id: 'red-dot',
-    category: 'recognition',
-    metric: 'Honoree',
-    title: 'Red Dot Interface Design Award',
-    context: 'Recognized for clarity in spatial workflow visualization and zero-clutter operator ergonomics.',
-    year: '2026',
-    verifier: 'Red Dot Jury',
-  },
-  {
-    id: 'iso-27001',
-    category: 'recognition',
-    metric: 'ISO 27001',
-    title: 'Security & Compliance Certification',
-    context: 'Full attestation covering encrypted storage, role-based access controls, and continuous vulnerability auditing.',
-    year: '2025',
-    verifier: 'BSI Assurance',
-  },
-  {
-    id: 'series-a',
-    category: 'recognition',
-    metric: '$18M',
-    title: 'Series A Institutional Backing',
-    context: 'Led by Northbridge Ventures with participation from strategic infrastructure sponsors to expand edge compute.',
-    year: '2025',
-    verifier: 'Public Filing',
-  },
-];
+// Achievement details are intentionally left empty for the CivicPulse team to add.
+export const ACHIEVEMENTS: AchievementItem[] = [];
 
+// Stakeholder groups described in the project documentation; no external sponsors are specified.
 export const SPONSORS: SponsorItem[] = [
-  {
-    id: 'northbridge',
-    name: 'Northbridge Ventures',
-    tier: 'Lead Institutional Sponsor',
-    sector: 'Enterprise Capital',
-    since: 'Partner since 2024',
-    summary:
-      'Backs foundational software infrastructure companies from seed to global commercial expansion.',
-    jointOutcome: 'Funded 14-region global edge rollout and enterprise customer advisory council.',
-    markType: 'northbridge',
-  },
-  {
-    id: 'helios',
-    name: 'Helios Cloud',
-    tier: 'Infrastructure Sponsor',
-    sector: 'Compute & Edge Network',
-    since: 'Partner since 2024',
-    summary:
-      'Provides low-latency bare-metal compute clusters powering Meridian real-time synchronization.',
-    jointOutcome: 'Co-engineered regional failover routing cutting cross-continent sync time by 34%.',
-    markType: 'helios',
-  },
-  {
-    id: 'kestrel',
-    name: 'Kestrel Security Labs',
-    tier: 'Security Audit Sponsor',
-    sector: 'Zero-Trust Verification',
-    since: 'Partner since 2025',
-    summary:
-      'Conducts continuous cryptographic verification and quarterly penetration testing across all client portals.',
-    jointOutcome: 'Zero critical findings across 4 consecutive external compliance audits.',
-    markType: 'kestrel',
-  },
-  {
-    id: 'vanguard',
-    name: 'Vanguard Design Council',
-    tier: 'Research Sponsor',
-    sector: 'Human-Computer Interaction',
-    since: 'Partner since 2025',
-    summary:
-      'Supports accessibility research and usability benchmarking across complex data-dense applications.',
-    jointOutcome: 'Published open WCAG AA verification benchmarks adopted by 120+ product teams.',
-    markType: 'vanguard',
-  },
-  {
-    id: 'nordic-grid',
-    name: 'Nordic Grid Compute',
-    tier: 'Sustainability Sponsor',
-    sector: 'Renewable Data Centers',
-    since: 'Partner since 2025',
-    summary:
-      'Supplies 100% hydro-powered European compute capacity for batch processing and archive storage.',
-    jointOutcome: 'Reduced workload carbon intensity by 72% across all EU workspace deployments.',
-    markType: 'nordic',
-  },
-  {
-    id: 'alderwood',
-    name: 'Alderwood Foundry',
-    tier: 'Ecosystem Sponsor',
-    sector: 'Developer Tooling',
-    since: 'Partner since 2026',
-    summary:
-      'Co-sponsors open TypeScript SDK grants and annual architecture summits for client engineering leads.',
-    jointOutcome: 'Launched 8 open-source integration connectors with 15,000+ weekly downloads.',
-    markType: 'alderwood',
-  },
+  { id: 'residents', name: 'Urban Residents', tier: 'Community reporters', sector: 'Community', since: 'Core stakeholder', summary: 'Residents submit structured reports about local infrastructure issues and can follow their status.', jointOutcome: 'Clearer visibility into whether an issue is known and being addressed.', markType: 'northbridge' },
+  { id: 'authorities', name: 'Local Authorities', tier: 'Response teams', sector: 'Municipal services', since: 'Core stakeholder', summary: 'Municipal and county teams review reports, triage issues and coordinate maintenance work.', jointOutcome: 'Location-aware information to support response planning and resource allocation.', markType: 'helios' },
+  { id: 'civil-society', name: 'Civil Society', tier: 'Oversight partners', sector: 'Public accountability', since: 'Core stakeholder', summary: 'Civil society can use aggregate, verifiable issue data to support civic oversight.', jointOutcome: 'More transparent insight into infrastructure needs and response patterns.', markType: 'kestrel' },
 ];

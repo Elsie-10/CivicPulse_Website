@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { SPONSORS, type SponsorItem } from '../data/templateContent';
 
 function SponsorGeometricMark({ type }: { type: SponsorItem['markType'] }) {
@@ -60,12 +60,12 @@ export function SponsorsSection() {
     <section id="sponsors" className="py-20 lg:py-24 bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl space-y-3 mb-12">
-          <p className="text-sm font-medium text-blue-700">Sponsors &amp; Partners</p>
+          <p className="text-sm font-medium text-blue-700">CivicPulse Stakeholders</p>
           <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 text-balance">
-            Backed by infrastructure and security leaders.
+            A shared effort across the civic ecosystem.
           </h2>
           <p className="text-base text-slate-600 leading-relaxed">
-            Select any sponsor below to inspect our joint initiatives, security audits, and shared compute infrastructure.
+            CivicPulse is designed around the people who report, respond to and oversee local infrastructure issues.
           </p>
         </div>
 
@@ -99,7 +99,7 @@ export function SponsorsSection() {
             })}
           </div>
 
-          {/* Right: Sponsor Partnership Brief */}
+          {/* Right: Stakeholder overview */}
           <div className="lg:col-span-5 bg-[#f8f9fb] border border-slate-200 rounded-xl p-6 sm:p-8 flex flex-col justify-between gap-6">
             <div className="space-y-4">
               <div className="flex items-center gap-3">
@@ -110,7 +110,7 @@ export function SponsorsSection() {
                   </h3>
                   <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mt-0.5">
                     <span>{selectedSponsor.tier}</span>
-                    <span aria-hidden="true">·</span>
+                    <span aria-hidden="true">Â·</span>
                     <span>{selectedSponsor.sector}</span>
                   </div>
                 </div>
@@ -121,7 +121,7 @@ export function SponsorsSection() {
               </p>
 
               <div className="p-4 rounded-lg bg-white border border-slate-200 space-y-1">
-                <p className="text-xs font-semibold text-slate-900">Joint Outcome</p>
+                <p className="text-xs font-semibold text-slate-900">Shared benefit</p>
                 <p className="text-sm text-slate-700 leading-relaxed">
                   {selectedSponsor.jointOutcome}
                 </p>
@@ -130,7 +130,7 @@ export function SponsorsSection() {
 
             <div className="pt-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
               <span>{selectedSponsor.since}</span>
-              <span className="font-medium text-blue-700">Verified Sponsor Program</span>
+              <span className="font-medium text-blue-700">Civic ecosystem</span>
             </div>
           </div>
         </div>

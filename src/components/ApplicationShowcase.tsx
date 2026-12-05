@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { Play, CheckCircle2, Monitor, SlidersHorizontal } from 'lucide-react';
 import { APP_MODULES, type AppModule } from '../data/templateContent';
 
@@ -47,12 +47,12 @@ export function ApplicationShowcase() {
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl space-y-3">
-            <p className="text-sm font-medium text-blue-700">The Application</p>
+            <p className="text-sm font-medium text-blue-700">The CivicPulse Platform</p>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 text-balance">
-              Explore how every workflow stage operates in practice.
+              A shared path from a local report to an accountable response.
             </h2>
             <p className="text-base text-slate-600 leading-relaxed">
-              Select a capability below to test its interactive execution sequence, inspect system benchmarks, or switch to the studio workspace view.
+              Explore how residents submit reports, authorities review and track issues, and communities see infrastructure needs across their wards.
             </p>
           </div>
 
@@ -68,7 +68,7 @@ export function ApplicationShowcase() {
               }`}
             >
               <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Interactive Walkthrough</span>
+              <span>Issue Journey</span>
             </button>
             <button
               type="button"
@@ -80,7 +80,7 @@ export function ApplicationShowcase() {
               }`}
             >
               <Monitor className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Workspace Environment</span>
+              <span>Map &amp; Insights</span>
             </button>
           </div>
         </div>
@@ -123,7 +123,7 @@ export function ApplicationShowcase() {
                 <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-200">
                   <div>
                     <p className="text-xs font-medium text-slate-500">
-                      Module {activeModule.index} · Interactive Sequence
+                      Module {activeModule.index} Â· Interactive Sequence
                     </p>
                     <h3 className="font-display text-xl font-semibold text-slate-900 mt-0.5">
                       {activeModule.title}
@@ -188,7 +188,7 @@ export function ApplicationShowcase() {
                 <div className="p-5 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
                     <span>
-                      Active Stage · {activeStep.name}
+                      Active Stage Â· {activeStep.name}
                     </span>
                     <span className="font-mono tabular-nums text-slate-700">
                       Timing: {activeStep.duration}
@@ -217,8 +217,8 @@ export function ApplicationShowcase() {
                 <div className="relative rounded-lg overflow-hidden border border-slate-200 aspect-video bg-slate-900">
                   {!imageFailed ? (
                     <img
-                      src="/src/assets/images/app_studio_context_1796456596533.jpg"
-                      alt="Meridian architectural application running on calibrated studio workstation"
+                      src="/src/assets/images/Team.jpeg"
+                      alt="CivicPulse team working on community infrastructure intelligence"
                       referrerPolicy="no-referrer"
                       onError={() => setImageFailed(true)}
                       className="w-full h-full object-cover"
@@ -227,19 +227,19 @@ export function ApplicationShowcase() {
                     <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-slate-800 to-slate-950 text-slate-200">
                       <Monitor className="w-8 h-8 text-blue-400 mb-2" aria-hidden="true" />
                       <p className="font-display text-base font-semibold">
-                        Meridian Desktop &amp; Web Studio
+                        CivicPulse in the Community
                       </p>
                       <p className="text-xs text-slate-400 mt-1">
-                        Cross-platform collaborative workspace environment
+                        Connecting community reports with local response
                       </p>
                     </div>
                   )}
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-5">
                     <p className="text-xs text-slate-300">
-                      Production Workstation · Multi-Display Sync
+                      Community infrastructure intelligence Â· Multi-Display Sync
                     </p>
                     <p className="font-display text-base font-semibold text-white mt-0.5">
-                      Built for high-resolution spatial review and engineering sign-off.
+                      See local issues, follow progress and support more informed civic planning.
                     </p>
                   </div>
                 </div>

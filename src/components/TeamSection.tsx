@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { ArrowUpRight, Check, ChevronDown, ChevronUp } from 'lucide-react';
 import { TEAM_MEMBERS, type TeamMember } from '../data/templateContent';
 
@@ -15,17 +15,17 @@ export function TeamSection({ onConnectWithMember }: TeamSectionProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-2xl space-y-3 mb-12">
-          <p className="text-sm font-medium text-blue-700">Leadership Team</p>
+          <p className="text-sm font-medium text-blue-700">The People Behind CivicPulse</p>
           <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 text-balance">
-            Three builders working directly with every client.
+            Building a clearer link between communities and local action.
           </h2>
           <p className="text-base text-slate-600 leading-relaxed">
-            When you partner with us, you collaborate directly with the architects and strategists who built the platform—no handoffs to anonymous account layers.
+            CivicPulse brings residents, local authorities and civil society into a shared view of infrastructure issues and response.
           </p>
         </div>
 
-        {/* 3-Column Team Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+        {/* Team Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
           {TEAM_MEMBERS.map((member) => {
             const isExpanded = expandedId === member.id;
             const imgFailed = failedImages[member.id];
@@ -70,9 +70,9 @@ export function TeamSection({ onConnectWithMember }: TeamSectionProps) {
                       </h3>
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 mt-1">
                         <span className="font-medium text-slate-700">{member.role}</span>
-                        <span aria-hidden="true">·</span>
+                        <span aria-hidden="true">Â·</span>
                         <span>{member.location}</span>
-                        <span aria-hidden="true">·</span>
+                        <span aria-hidden="true">Â·</span>
                         <span>{member.tenure}</span>
                       </div>
                     </div>
@@ -85,7 +85,7 @@ export function TeamSection({ onConnectWithMember }: TeamSectionProps) {
                       <div className="pt-3 border-t border-slate-200 space-y-3">
                         <div>
                           <p className="text-xs font-semibold text-slate-900 mb-1">
-                            How {firstName} works with clients
+                            CivicPulse and the community
                           </p>
                           <p className="text-xs text-slate-600 leading-relaxed">
                             {member.clientFocus}
@@ -120,7 +120,7 @@ export function TeamSection({ onConnectWithMember }: TeamSectionProps) {
                       aria-expanded={isExpanded}
                       className="inline-flex items-center gap-1 text-xs font-medium text-slate-700 hover:text-slate-900 transition-colors py-1.5 whitespace-nowrap shrink-0"
                     >
-                      <span>{isExpanded ? 'Hide Background' : 'Client Brief'}</span>
+                      <span>{isExpanded ? 'Hide Details' : 'Learn More'}</span>
                       {isExpanded ? (
                         <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
                       ) : (
@@ -133,7 +133,7 @@ export function TeamSection({ onConnectWithMember }: TeamSectionProps) {
                       onClick={() => onConnectWithMember(member)}
                       className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 hover:text-blue-800 transition-colors py-1.5 whitespace-nowrap shrink-0"
                     >
-                      <span>Meet {firstName}</span>
+                      <span>Contact {firstName}</span>
                       <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
                   </div>

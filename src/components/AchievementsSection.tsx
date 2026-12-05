@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { ACHIEVEMENTS } from '../data/templateContent';
 
 type FilterType = 'all' | 'scale' | 'recognition';
@@ -18,15 +18,15 @@ export function AchievementsSection() {
           <div className="max-w-2xl space-y-3">
             <p className="text-sm font-medium text-blue-700">Achievements &amp; Milestones</p>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 text-balance">
-              Measurable reliability and industry recognition.
+              CivicPulse achievements
             </h2>
             <p className="text-base text-slate-600 leading-relaxed">
-              Independent audits, global production scale, and design awards earned alongside our engineering partners.
+              Project milestones and achievements will be added here.
             </p>
           </div>
 
           {/* Interactive Filter Controls */}
-          <div
+          {ACHIEVEMENTS.length > 0 && <div
             role="tablist"
             aria-label="Filter achievements"
             className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg self-start md:self-auto"
@@ -54,7 +54,7 @@ export function AchievementsSection() {
                 </button>
               );
             })}
-          </div>
+          </div>}
         </div>
 
         {/* Clean Hairline Grid */}
@@ -78,12 +78,17 @@ export function AchievementsSection() {
 
               <div className="pt-4 border-t border-slate-200/90 flex items-center gap-2 text-xs text-slate-500">
                 <span className="font-mono tabular-nums">{item.year}</span>
-                <span aria-hidden="true">·</span>
+                <span aria-hidden="true">Â·</span>
                 <span>{item.verifier}</span>
               </div>
             </article>
           ))}
         </div>
+        {visibleItems.length === 0 && (
+          <div className="rounded-xl border border-dashed border-slate-300 bg-[#f8f9fb] px-6 py-10 text-center text-sm text-slate-600">
+            Achievements and milestones will appear here.
+          </div>
+        )}
       </div>
     </section>
   );

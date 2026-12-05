@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { BRAND_CONFIG } from '../data/templateContent';
 
@@ -7,10 +7,10 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: 'Application', href: '#application' },
+  { label: 'Platform', href: '#application' },
   { label: 'Achievements', href: '#achievements' },
   { label: 'Team', href: '#team' },
-  { label: 'Sponsors', href: '#sponsors' },
+  { label: 'Stakeholders', href: '#sponsors' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -23,8 +23,9 @@ export function Navbar({ onBookDemo }: NavbarProps) {
         {/* Zone 1: Single-element brand wordmark */}
         <a
           href="#top"
-          className="font-display text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-blue-500 rounded-sm"
+          className="flex items-center gap-2 font-display text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-blue-500 rounded-sm"
         >
+          <img src={BRAND_CONFIG.logoImageUrl} alt="" className="h-9 w-9 rounded-full object-cover" />
           {BRAND_CONFIG.name}
         </a>
 
@@ -51,7 +52,7 @@ export function Navbar({ onBookDemo }: NavbarProps) {
             onClick={onBookDemo}
             className="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-lg text-sm font-medium bg-blue-600 text-white hover:bg-blue-500 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-blue-400"
           >
-            Book a Demo
+            Get in Touch
           </button>
 
           <button
@@ -87,7 +88,7 @@ export function Navbar({ onBookDemo }: NavbarProps) {
             }}
             className="w-full mt-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-blue-600 text-white hover:bg-blue-500 transition-colors"
           >
-            Book a Demo
+            Get in Touch
           </button>
         </div>
       )}

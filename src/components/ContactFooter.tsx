@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { BRAND_CONFIG, TEAM_MEMBERS, type TeamMember } from '../data/templateContent';
 
@@ -50,14 +50,14 @@ export function ContactFooter({ preselectedMember }: ContactFooterProps) {
             <div className="lg:col-span-5 space-y-4">
               <p className="text-sm font-medium text-blue-700">Get in Touch</p>
               <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 text-balance">
-                Schedule an application walkthrough with our team.
+                Connect with CivicPulse
               </h2>
               <p className="text-base text-slate-600 leading-relaxed">
-                Share your product goals or technical requirements. One of our three team leads will respond within one business day with a tailored session link.
+                Get in touch to learn more about community infrastructure reporting, municipal response and public accountability.
               </p>
 
               <div className="pt-4 space-y-2 text-sm text-slate-600">
-                <p>
+                {BRAND_CONFIG.contactEmail && <p>
                   Direct email:{' '}
                   <a
                     href={`mailto:${BRAND_CONFIG.contactEmail}`}
@@ -65,8 +65,8 @@ export function ContactFooter({ preselectedMember }: ContactFooterProps) {
                   >
                     {BRAND_CONFIG.contactEmail}
                   </a>
-                </p>
-                <p>Offices: Zurich · San Francisco · London</p>
+                </p>}
+                <p>Working across communities in Kenya</p>
               </div>
             </div>
 
@@ -75,11 +75,10 @@ export function ContactFooter({ preselectedMember }: ContactFooterProps) {
                 <div className="py-8 text-center space-y-4">
                   <CheckCircle2 className="w-10 h-10 text-blue-600 mx-auto" aria-hidden="true" />
                   <h3 className="font-display text-2xl font-semibold text-slate-900">
-                    Request received
+                    Thanks for reaching out
                   </h3>
                   <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-                    Thank you, {fullName}. A confirmation has been queued for{' '}
-                    <span className="font-medium text-slate-900">{email}</span>
+                    Thanks, {fullName}. Please use CivicPulse's preferred contact channel to continue this conversation.
                     {selectedContact !== 'general' && (
                       <>
                         {' '}
@@ -131,7 +130,7 @@ export function ContactFooter({ preselectedMember }: ContactFooterProps) {
                         htmlFor="contact-email"
                         className="block text-xs font-medium text-slate-700 mb-1.5"
                       >
-                        Work Email
+                        Email address
                       </label>
                       <input
                         id="contact-email"
@@ -168,7 +167,7 @@ export function ContactFooter({ preselectedMember }: ContactFooterProps) {
                         htmlFor="contact-member"
                         className="block text-xs font-medium text-slate-700 mb-1.5"
                       >
-                        Preferred Team Contact
+                        Contact preference
                       </label>
                       <select
                         id="contact-member"
@@ -191,14 +190,14 @@ export function ContactFooter({ preselectedMember }: ContactFooterProps) {
                       htmlFor="contact-notes"
                       className="block text-xs font-medium text-slate-700 mb-1.5"
                     >
-                      Project Overview
+                      How can we help?
                     </label>
                     <textarea
                       id="contact-notes"
                       rows={3}
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
-                      placeholder="Tell us what you are building and what you would like to see in the demo..."
+                      placeholder="Share a question or tell us about an infrastructure issue."
                       className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-600"
                     />
                   </div>
@@ -214,7 +213,7 @@ export function ContactFooter({ preselectedMember }: ContactFooterProps) {
                       type="submit"
                       className="px-6 py-2.5 rounded-lg text-sm font-medium bg-blue-600 text-white hover:bg-blue-500 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-blue-600"
                     >
-                      Request Walkthrough
+                      Send Message
                     </button>
                   </div>
                 </form>
@@ -231,13 +230,13 @@ export function ContactFooter({ preselectedMember }: ContactFooterProps) {
               {BRAND_CONFIG.name}
             </p>
             <p className="text-xs text-slate-500">
-              © {new Date().getFullYear()} {BRAND_CONFIG.name}. All rights reserved.
+              Â© {new Date().getFullYear()} {BRAND_CONFIG.name}. All rights reserved.
             </p>
           </div>
 
           <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-6 text-xs font-medium text-slate-600">
             <a href="#application" className="hover:text-slate-900 transition-colors">
-              Application
+              Platform
             </a>
             <a href="#achievements" className="hover:text-slate-900 transition-colors">
               Achievements
@@ -246,7 +245,7 @@ export function ContactFooter({ preselectedMember }: ContactFooterProps) {
               Team
             </a>
             <a href="#sponsors" className="hover:text-slate-900 transition-colors">
-              Sponsors
+              Stakeholders
             </a>
             <a href="#contact" className="hover:text-slate-900 transition-colors">
               Contact
