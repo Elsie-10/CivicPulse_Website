@@ -1,0 +1,6 @@
+{
+  "name": "Meridian — Interactive Product & Team Showcase",
+  "description": "An interactive product showcase template featuring a real-time 3D animated logo hero, interactive application walkthrough, team profiles, achievements, and sponsor partnerships.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
