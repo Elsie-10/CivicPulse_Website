@@ -98,27 +98,55 @@ export const APP_MODULES: AppModule[] = [
   },
 ];
 
+
 export const TEAM_MEMBERS: TeamMember[] = [
   {
-    id: 'dan', name: 'Dan', role: 'CivicPulse Team', location: 'Kenya', tenure: 'Community infrastructure',
-    imageUrl: '/src/assets/images/Dan.png',
-    shortBio: 'Working to connect community infrastructure reports with clearer municipal response.',
-    clientFocus: 'CivicPulse is designed to support residents, local authorities and civil society with shared, actionable issue information.',
-    highlights: ['Community infrastructure reporting', 'Geographic issue mapping', 'Transparent issue tracking'], email: '',
-  },
-  {
-    id: 'elsie', name: 'Elsie', role: 'CivicPulse Team', location: 'Kenya', tenure: 'Community infrastructure',
+    id: 'elsie',
+    name: 'Elsie Oscar',
+    role: 'Software Developer',
+    location: 'Kenya',
+    tenure: 'Software Development & AI Enthusiast',
     imageUrl: '/src/assets/images/Elsie.jpeg',
-    shortBio: 'Part of the CivicPulse effort to make civic infrastructure information easier to report, understand and act on.',
-    clientFocus: 'The platform brings residents, municipal teams and civil society around a clearer view of local infrastructure needs.',
-    highlights: ['Resident-centered reporting', 'Ward-level planning context', 'Public accountability'], email: '',
+    shortBio: "I'm Elsie Oscar, a Software Developer passionate about building innovative digital solutions that solve real-world problems. I specialize in web and backend development using Python, JavaScript, React, Next.js, Flask and SQL. I'm also interested in Artificial Intelligence and building smarter, user-friendly applications. I enjoy turning ideas into functional products and collaborating with individuals and businesses to bring their visions to life.",
+    clientFocus: 'Building practical, user-focused digital solutions through software development and emerging technologies.',
+    highlights: [
+      'Web & Backend Development',
+      'AI & Intelligent Applications',
+      'Custom Software Solutions'
+    ],
+    email: 'elsieoscar06@gmail.com',
   },
   {
-    id: 'winnea', name: 'Winnea', role: 'CivicPulse Team', location: 'Kenya', tenure: 'Community infrastructure',
+    id: 'dan',
+    name: 'Dan',
+    role: 'Full-Stack Developer',
+    location: 'Kenya',
+    tenure: 'Software & Technology',
+    imageUrl: '/src/assets/images/Dan.png',
+    shortBio: "Dan is an IT student, full-stack developer and technology enthusiast passionate about building practical solutions to real-world problems. His interests span software development, networking, system architecture and cybersecurity. As part of NexaLabs, he focuses on turning ideas into functional technology products, including CivicPulse, a civic infrastructure reporting and community engagement platform. He is driven by innovation, continuous learning and the belief that technology should create meaningful impact.",
+    clientFocus: 'Developing practical technology products that address real-world challenges.',
+    highlights: [
+      'Full-Stack Development',
+      'Networking & System Architecture',
+      'Cybersecurity'
+    ],
+    email: 'dan.omondi.dev@gmail.com',
+  },
+  {
+    id: 'winnea',
+    name: 'Winnea',
+    role: 'Software Engineer',
+    location: 'Kenya',
+    tenure: 'Software Engineering & Computer Science',
     imageUrl: '/src/assets/images/Winnie.jpeg',
-    shortBio: 'Contributing to a clearer connection between community infrastructure reports and local response.',
-    clientFocus: 'CivicPulse helps residents, local authorities and civil society share useful information about local infrastructure needs.',
-    highlights: ['Community reporting', 'Infrastructure issue tracking', 'Local accountability'], email: '',
+    shortBio: "Winnea is a Software Engineer and Mathematics & Computer Science student at JKUAT, building software systems with a focus on how technology works as a whole. From architecture and data flow to backend services, interfaces and implementation, she designs solutions for real-world problems while exploring AI-driven approaches where they create meaningful impact.",
+    clientFocus: 'Designing integrated software systems that combine thoughtful architecture, functionality and meaningful technology.',
+    highlights: [
+      'Software Architecture',
+      'Backend & Interface Development',
+      'AI-Driven Solutions'
+    ],
+    email: 'nkathawinnie94@gmail.com',
   },
 ];
 

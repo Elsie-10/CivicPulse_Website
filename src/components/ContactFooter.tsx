@@ -23,57 +23,78 @@ export function ContactFooter({ preselectedMember }: ContactFooterProps) {
     }
   }, [preselectedMember]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const trimmedName = fullName.trim();
-    const trimmedEmail = email.trim();
+ 
+const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
 
-    if (!trimmedName) {
-      setError('Please enter your full name.');
-      return;
-    }
+  const trimmedName = fullName.trim();
+  const trimmedEmail = email.trim();
 
-    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail);
-    if (!emailValid) {
-      setError('Please enter a valid work email address.');
-      return;
-    }
+  if (!trimmedName) {
+    setError('Please enter your full name.');
+    return;
+  }
 
-    setError(null);
-    setIsSubmitting(true);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+    setError('Please enter a valid email address.');
+    return;
+  }
 
-    try {
-      const response = await fetch(`https://formsubmit.co/ajax/${BRAND_CONFIG.contactEmail}`, {
+  setError(null);
+  setIsSubmitting(true);
+
+  try {
+    const formData = new FormData();
+
+    formData.append('name', trimmedName);
+    formData.append('email', trimmedEmail);
+    formData.append('_replyto', trimmedEmail);
+    formData.append('organization', company.trim() || 'Not provided');
+
+    formData.append(
+      'preferred_contact',
+      selectedContact === 'general'
+        ? 'Any available CivicPulse contact'
+        : TEAM_MEMBERS.find(
+            (member) => member.id === selectedContact
+          )?.name ?? 'CivicPulse team'
+    );
+
+    formData.append('message', notes.trim() || 'No message provided');
+    formData.append('_subject', `New CivicPulse inquiry from ${trimmedName}`);
+
+    const response = await fetch(
+      'https://formspree.io/f/mwlbkqea',
+      {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify({
-          name: trimmedName,
-          email: trimmedEmail,
-          _replyto: trimmedEmail,
-          organization: company.trim() || 'Not provided',
-          preferred_contact: selectedContact === 'general'
-            ? 'Any available CivicPulse contact'
-            : TEAM_MEMBERS.find((member) => member.id === selectedContact)?.name ?? 'CivicPulse team',
-          message: notes.trim() || 'No message provided',
-          _subject: `New CivicPulse inquiry from ${trimmedName}`,
-        }),
-      });
-
-      const result = await response.json();
-      if (!response.ok || result.success === false || result.success === 'false') {
-        throw new Error('The email service did not accept the message.');
+        body: formData,
       }
+    );
 
-      setSubmitted(true);
-    } catch {
-      setError('We could not send your message right now. Please try again or email us directly.');
-    } finally {
-      setIsSubmitting(false);
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        result.errors?.map((error: { message: string }) => error.message).join(', ')
+        || 'Unable to submit your message.'
+      );
     }
-  };
+
+    setSubmitted(true);
+  } catch (err) {
+    setError(
+      err instanceof Error
+        ? err.message
+        : 'We could not send your message. Please try again.'
+    );
+  } finally {
+    setIsSubmitting(false);
+  }
+};
+
 
   return (
     <>

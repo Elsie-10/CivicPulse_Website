@@ -1,13 +1,11 @@
 ﻿import { useEffect, useState } from 'react';
-import { Play, CheckCircle2, Monitor, SlidersHorizontal } from 'lucide-react';
+import { Play, CheckCircle2, SlidersHorizontal } from 'lucide-react';
 import { APP_MODULES, type AppModule } from '../data/templateContent';
 
 export function ApplicationShowcase() {
   const [selectedModuleId, setSelectedModuleId] = useState<string>(APP_MODULES[0].id);
   const [selectedStepIndex, setSelectedStepIndex] = useState<number>(0);
-  const [viewMode, setViewMode] = useState<'sandbox' | 'studio'>('sandbox');
   const [isSimulating, setIsSimulating] = useState(false);
-  const [imageFailed, setImageFailed] = useState(false);
 
   const activeModule: AppModule =
     APP_MODULES.find((m) => m.id === selectedModuleId) ?? APP_MODULES[0];
@@ -36,7 +34,6 @@ export function ApplicationShowcase() {
   }, [isSimulating, activeModule.simulationSteps.length]);
 
   const handleRunSimulation = () => {
-    setViewMode('sandbox');
     setSelectedStepIndex(0);
     setIsSimulating(true);
   };
@@ -56,33 +53,6 @@ export function ApplicationShowcase() {
             </p>
           </div>
 
-          {/* Segmented Interactive Mode Switch */}
-          <div className="inline-flex items-center gap-1 p-1 bg-slate-200/75 rounded-lg self-start lg:self-auto">
-            <button
-              type="button"
-              onClick={() => setViewMode('sandbox')}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                viewMode === 'sandbox'
-                  ? 'bg-white text-slate-900 shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Issue Journey</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode('studio')}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                viewMode === 'studio'
-                  ? 'bg-white text-slate-900 shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <Monitor className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Map &amp; Insights</span>
-            </button>
-          </div>
         </div>
 
         {/* Main Interactive Grid */}
@@ -118,7 +88,7 @@ export function ApplicationShowcase() {
 
           {/* Right Column: Interactive Workbench */}
           <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-6 sm:p-8 flex flex-col justify-between">
-            {viewMode === 'sandbox' ? (
+            <>
               <div className="space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-200">
                   <div>
@@ -212,51 +182,7 @@ export function ApplicationShowcase() {
                   ))}
                 </div>
               </div>
-            ) : (
-              <div className="flex flex-col justify-between h-full space-y-5">
-                <div className="relative rounded-lg overflow-hidden border border-slate-200 aspect-video bg-slate-900">
-                  {!imageFailed ? (
-                    <img
-                      src="/src/assets/images/Team.jpeg"
-                      alt="CivicPulse team working on community infrastructure intelligence"
-                      referrerPolicy="no-referrer"
-                      onError={() => setImageFailed(true)}
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-slate-800 to-slate-950 text-slate-200">
-                      <Monitor className="w-8 h-8 text-blue-400 mb-2" aria-hidden="true" />
-                      <p className="font-display text-base font-semibold">
-                        CivicPulse in the Community
-                      </p>
-                      <p className="text-xs text-slate-400 mt-1">
-                        Connecting community reports with local response
-                      </p>
-                    </div>
-                  )}
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-5">
-                    <p className="text-xs text-slate-300">
-                      Community infrastructure intelligence Â· Multi-Display Sync
-                    </p>
-                    <p className="font-display text-base font-semibold text-white mt-0.5">
-                      See local issues, follow progress and support more informed civic planning.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-                  {activeModule.interactiveSpecs.map((spec) => (
-                    <div key={spec.label} className="space-y-1">
-                      <p className="text-xs text-slate-500">{spec.label}</p>
-                      <p className="font-mono text-xl font-semibold tabular-nums text-slate-900">
-                        {spec.value}
-                      </p>
-                      <p className="text-xs text-slate-600">{spec.detail}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
+            </>
           </div>
         </div>
       </div>

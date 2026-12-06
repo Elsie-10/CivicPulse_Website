@@ -70,9 +70,9 @@ export function TeamSection({ onConnectWithMember }: TeamSectionProps) {
                       </h3>
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 mt-1">
                         <span className="font-medium text-slate-700">{member.role}</span>
-                        <span aria-hidden="true">Â·</span>
+                        <span aria-hidden="true">.</span>
                         <span>{member.location}</span>
-                        <span aria-hidden="true">Â·</span>
+                        <span aria-hidden="true">.</span>
                         <span>{member.tenure}</span>
                       </div>
                     </div>

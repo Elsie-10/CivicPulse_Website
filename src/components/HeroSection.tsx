@@ -13,7 +13,7 @@ export function HeroSection() {
           {/* Left Column: Core Proposition */}
           <div className="lg:col-span-6 space-y-6">
             <p className="text-sm font-medium text-blue-400 tracking-wide">
-              Community infrastructure intelligence Â· Kenya
+              Community infrastructure intelligence  *  Kenya
             </p>
 
             <h1 className="font-display text-[clamp(2.25rem,4vw,3.75rem)] font-semibold leading-[1.08] tracking-tight text-white text-balance">
@@ -44,9 +44,9 @@ export function HeroSection() {
             {/* Clean unboxed proof metadata strip */}
             <div className="pt-6 border-t border-slate-800/90 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-slate-400">
               <span>Georeferenced reports</span>
-              <span aria-hidden="true">Â·</span>
+              <span aria-hidden="true">·</span>
               <span className="font-mono tabular-nums text-slate-300">Ward-level mapping</span>
-              <span aria-hidden="true">Â·</span>
+              <span aria-hidden="true">·</span>
               <span>Transparent issue tracking</span>
             </div>
           </div>

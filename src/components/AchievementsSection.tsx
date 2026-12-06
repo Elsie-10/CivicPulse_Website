@@ -1,94 +1,45 @@
-﻿import { useState } from 'react';
-import { ACHIEVEMENTS } from '../data/templateContent';
-
-type FilterType = 'all' | 'scale' | 'recognition';
-
 export function AchievementsSection() {
-  const [filter, setFilter] = useState<FilterType>('all');
-
-  const visibleItems =
-    filter === 'all'
-      ? ACHIEVEMENTS
-      : ACHIEVEMENTS.filter((item) => item.category === filter);
-
   return (
     <section id="achievements" className="py-20 lg:py-24 bg-[#0b0e14] border-b border-slate-800/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div className="max-w-2xl space-y-3">
-            <p className="text-sm font-medium text-blue-400">Achievements &amp; Milestones</p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-white text-balance">
-              CivicPulse achievements
-            </h2>
-            <p className="text-base text-slate-300 leading-relaxed">
-              Project milestones and achievements will be added here.
-            </p>
-          </div>
-
-          {/* Interactive Filter Controls */}
-          {ACHIEVEMENTS.length > 0 && <div
-            role="tablist"
-            aria-label="Filter achievements"
-            className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg self-start md:self-auto"
-          >
-            {[
-              { id: 'all', label: 'All Milestones' },
-              { id: 'scale', label: 'Scale & Uptime' },
-              { id: 'recognition', label: 'Recognition' },
-            ].map((tab) => {
-              const active = filter === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  role="tab"
-                  aria-selected={active}
-                  type="button"
-                  onClick={() => setFilter(tab.id as FilterType)}
-                  className={`px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                    active
-                      ? 'bg-white text-slate-900 shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>}
+        <div className="mb-10 max-w-2xl space-y-3">
+          <p className="text-sm font-medium text-blue-400">Achievements &amp; Milestones</p>
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-white text-balance">
+            Early recognition. Continued momentum.
+          </h2>
+          <p className="text-base text-slate-300 leading-relaxed">
+            Every opportunity to share CivicPulse helps us learn, improve and move closer to better civic infrastructure reporting.
+          </p>
         </div>
 
-        {/* Clean Hairline Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {visibleItems.map((item) => (
-            <article
-              key={item.id}
-              className="p-6 rounded-xl bg-white border border-slate-200 flex flex-col justify-between gap-6"
-            >
-              <div className="space-y-3">
-                <p className="font-mono text-3xl font-semibold tabular-nums tracking-tight text-slate-900">
-                  {item.metric}
-                </p>
-                <h3 className="font-display text-lg font-semibold text-slate-900">
-                  {item.title}
-                </h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  {item.context}
-                </p>
-              </div>
-
-              <div className="pt-4 border-t border-slate-200/90 flex items-center gap-2 text-xs text-slate-500">
-                <span className="font-mono tabular-nums">{item.year}</span>
-                <span aria-hidden="true">Â·</span>
-                <span>{item.verifier}</span>
-              </div>
-            </article>
-          ))}
-        </div>
-        {visibleItems.length === 0 && (
-          <div className="rounded-xl border border-dashed border-slate-700 bg-[#111622] px-6 py-10 text-center text-sm text-slate-300">
-            Achievements and milestones will appear here.
+        <article className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-6 lg:gap-10 items-center rounded-2xl border border-slate-700/80 bg-gradient-to-br from-[#131a27] to-[#0f131c] p-5 sm:p-7 lg:p-9">
+          <div className="rounded-xl bg-slate-800/70 p-3 sm:p-4">
+            <img
+              src="/src/assets/images/Team.jpeg"
+              alt="The CivicPulse team presenting their prototype"
+              className="w-full h-64 sm:h-80 lg:h-[22rem] object-contain rounded-lg"
+            />
           </div>
-        )}
+          <div className="py-2 lg:py-6 flex flex-col items-start gap-5">
+            <span className="inline-flex items-center rounded-full border border-blue-400/30 bg-blue-400/10 px-3 py-1.5 text-xs font-medium tracking-wide text-blue-300">
+              Samsung Innovation Campus Cohort
+            </span>
+            <div className="space-y-4">
+              <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+                The first steps toward a bigger vision
+              </h3>
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                One of CivicPulse’s first recognitions came when we presented as part of the Samsung Innovation Campus Cohort. We had the opportunity to showcase our prototype and share how the platform can help communities report infrastructure challenges and make those issues easier to follow.
+              </p>
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                The response was encouraging: the cohort was happy with the product and the direction we are taking. That support affirmed the value of continuing to develop a practical tool shaped around community needs. We are now building on that early momentum, continuing to improve CivicPulse with guidance from JHUB.
+              </p>
+            </div>
+            <div className="border-l-2 border-blue-400/70 pl-4 text-sm text-slate-400">
+              From prototype presentation to continued product development
+            </div>
+          </div>
+        </article>
       </div>
     </section>
   );
