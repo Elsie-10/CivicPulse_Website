@@ -215,6 +215,7 @@ export function HeroLogo3D({ brandName = 'CivicPulse', logoImageUrl }: HeroLogo3
   const mountRef = useRef<HTMLDivElement | null>(null);
   const [exploded, setExploded] = useState(false);
   const [autoSpin, setAutoSpin] = useState(true);
+  const [controlsVisible, setControlsVisible] = useState(false);
   const stateRef = useRef({
     exploded: false,
     autoSpin: true,
@@ -494,16 +495,23 @@ export function HeroLogo3D({ brandName = 'CivicPulse', logoImageUrl }: HeroLogo3
   };
 
   return (
-    <div className="relative w-full h-[420px] sm:h-[480px] lg:h-[540px] select-none">
+    <div className="group relative w-full h-[420px] sm:h-[480px] lg:h-[540px] select-none">
       {/* Dedicated WebGL Mount Container */}
       <div
         ref={mountRef}
         className="w-full h-full cursor-grab active:cursor-grabbing"
         aria-label={`Interactive 3D animated logo for ${brandName}. Drag to rotate.`}
+        onPointerDown={(event) => {
+          if (event.pointerType === 'touch') setControlsVisible(true);
+        }}
       />
 
       {/* Compact Bottom Controls Bar (Solid RGBA â€” zero backdrop-filter over WebGL) */}
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#131924]/95 border border-slate-700/70">
+      <div
+        className={`invisible absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#131924]/95 border border-slate-700/70 opacity-0 transition-opacity duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 ${
+          controlsVisible ? 'visible opacity-100' : ''
+        }`}
+      >
         <button
           type="button"
           onClick={() => setAutoSpin((v) => !v)}
