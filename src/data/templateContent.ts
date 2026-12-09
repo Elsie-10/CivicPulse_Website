@@ -11,7 +11,8 @@ export interface AppModule {
 
 export interface TeamMember {
   id: string; name: string; role: string; location: string; tenure: string;
-  imageUrl: string; shortBio: string; clientFocus: string; highlights: string[]; email: string;
+  imageUrl: string; shortBio: string; bio: string; highlights: string[]; email: string;
+  socialLinks: { label: string; url: string; icon: 'portfolio' | 'github' | 'linkedin' | 'email' | 'instagram' }[];
 }
 
 export interface AchievementItem {
@@ -105,48 +106,67 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: 'Elsie Oscar',
     role: 'Software Developer',
     location: 'Kenya',
-    tenure: 'Software Development & AI Enthusiast',
+    tenure: 'Software Development & AI',
     imageUrl: '/src/assets/images/Elsie.jpeg',
-    shortBio: "I'm Elsie Oscar, a Software Developer passionate about building innovative digital solutions that solve real-world problems. I specialize in web and backend development using Python, JavaScript, React, Next.js, Flask and SQL. I'm also interested in Artificial Intelligence and building smarter, user-friendly applications. I enjoy turning ideas into functional products and collaborating with individuals and businesses to bring their visions to life.",
-    clientFocus: 'Building practical, user-focused digital solutions through software development and emerging technologies.',
+    shortBio: 'A software developer passionate about user-centered solutions, emerging technologies, and meaningful real-world impact.',
+    bio: 'I am a Software Developer passionate about leveraging technology to solve real-world problems and create meaningful impact. I enjoy building practical, user-centered solutions, exploring new technologies, and turning ideas into functional products. My interests lie in software engineering, Artificial Intelligence, Machine Learning, and continuous innovation. I am driven by curiosity, creativity, and a desire to keep learning, grow as a developer, and use technology to make everyday life better.',
     highlights: [
-      'Web & Backend Development',
-      'AI & Intelligent Applications',
-      'Custom Software Solutions'
+      'Software Engineering',
+      'Artificial Intelligence & Machine Learning',
+      'User-Centered Solutions'
     ],
-    email: 'elsieoscar06@gmail.com',
+    email: 'elsieoscarnderi@gmail.com',
+    socialLinks: [
+      { label: 'Portfolio', url: 'https://resume-theta-mauve.vercel.app/', icon: 'portfolio' },
+      { label: 'GitHub', url: 'https://github.com/Elsie-10', icon: 'github' },
+      { label: 'LinkedIn', url: 'https://www.linkedin.com/in/elsie-oscar-884807346?utm_source=share_via&utm_content=profile&utm_medium=member_android', icon: 'linkedin' },
+      { label: 'Email', url: 'mailto:elsieoscarnderi@gmail.com', icon: 'email' },
+      { label: 'Instagram', url: 'https://www.instagram.com/3lsi3_oscar?cnvx=MW5kOWR6dXYwcjR0Nw==', icon: 'instagram' },
+    ],
   },
   {
     id: 'dan',
-    name: 'Dan',
-    role: 'Full-Stack Developer',
+    name: 'Dan Omondi Okoth',
+    role: 'Full-Stack Developer & Systems Engineer',
     location: 'Kenya',
-    tenure: 'Software & Technology',
+    tenure: 'Software, Systems & Networking',
     imageUrl: '/src/assets/images/Dan.png',
-    shortBio: "Dan is an IT student, full-stack developer and technology enthusiast passionate about building practical solutions to real-world problems. His interests span software development, networking, system architecture and cybersecurity. As part of NexaLabs, he focuses on turning ideas into functional technology products, including CivicPulse, a civic infrastructure reporting and community engagement platform. He is driven by innovation, continuous learning and the belief that technology should create meaningful impact.",
-    clientFocus: 'Developing practical technology products that address real-world challenges.',
+    shortBio: 'A full-stack developer and systems engineer interested in building reliable, scalable solutions and understanding how digital systems work.',
+    bio: 'Dan Omondi Okoth is a passionate software developer and technology enthusiast with a strong interest in building innovative, reliable, and scalable technology solutions. His technical interests span full-stack software development, systems architecture, computer networking, and cybersecurity, with a focus on using technology to solve practical problems and improve how people interact with digital systems.\n\nHe has experience working with programming languages and frameworks such as Python, JavaScript, C, React, Flask, and the MERN stack. His work involves designing and developing web applications, building backend systems, managing databases, and integrating different technologies to create functional and efficient software solutions.\n\nBeyond software development, Dan has a growing interest in network infrastructure, network routing, systems administration, and information security. He enjoys exploring how computer systems communicate, how networks are structured, and how secure and efficient digital environments can be designed and maintained.\n\nAs a member of NexaLabs, Dan contributes to the planning, architecture, and development of technology-driven projects. He is particularly interested in transforming ideas into practical products, collaborating with other developers, and continuously expanding his technical knowledge to keep pace with the evolving technology landscape.\n\nHe believes in continuous learning, problem-solving, and building technology that delivers meaningful value.',
     highlights: [
       'Full-Stack Development',
-      'Networking & System Architecture',
-      'Cybersecurity'
+      'Systems Architecture & Networking',
+      'Cybersecurity & Information Security'
     ],
     email: 'dan.omondi.dev@gmail.com',
+    socialLinks: [
+      { label: 'LinkedIn', url: 'https://www.linkedin.com/in/dan-okoth/', icon: 'linkedin' },
+      { label: 'Email', url: 'mailto:dan.omondi.dev@gmail.com', icon: 'email' },
+      { label: 'Instagram', url: 'https://www.instagram.com/cupidvybz/', icon: 'instagram' },
+    ],
   },
   {
     id: 'winnea',
-    name: 'Winnea',
+    name: 'Winfred Nkatha',
     role: 'Software Engineer',
     location: 'Kenya',
     tenure: 'Software Engineering & Computer Science',
     imageUrl: '/src/assets/images/Winnie.jpeg',
-    shortBio: "Winnea is a Software Engineer and Mathematics & Computer Science student at JKUAT, building software systems with a focus on how technology works as a whole. From architecture and data flow to backend services, interfaces and implementation, she designs solutions for real-world problems while exploring AI-driven approaches where they create meaningful impact.",
-    clientFocus: 'Designing integrated software systems that combine thoughtful architecture, functionality and meaningful technology.',
+    shortBio: 'A Software Engineer and JKUAT Mathematics & Computer Science student focused on systems that solve real-world problems.',
+    bio: 'Software Engineer and Mathematics & Computer Science student at JKUAT, focused on designing software systems that solve real-world problems. Driven by understanding how systems work, from architecture and data flow to implementation, while exploring AI where it creates meaningful impact.\n\nExperienced in building full-stack applications using modern technologies including React, JavaScript, TypeScript, Node.js, Express.js, Django, Python, SQL, PostgreSQL, MongoDB and REST APIs. Skilled in developing frontend interfaces, backend systems, databases, and integrations, with a growing focus on scalable system design, efficient architectures, and intelligent solutions.',
     highlights: [
-      'Software Architecture',
-      'Backend & Interface Development',
+      'Full-Stack Application Development',
+      'Scalable System Design',
       'AI-Driven Solutions'
     ],
     email: 'nkathawinnie94@gmail.com',
+    socialLinks: [
+      { label: 'Portfolio', url: 'https://winfrednkatha.tech', icon: 'portfolio' },
+      { label: 'GitHub', url: 'https://github.com/Winney360', icon: 'github' },
+      { label: 'LinkedIn', url: 'https://www.linkedin.com/in/winfred-nkatha', icon: 'linkedin' },
+      { label: 'Email', url: 'mailto:nkathawinnie94@gmail.com', icon: 'email' },
+      { label: 'Instagram', url: 'https://www.instagram.com/weeh_ni.e/', icon: 'instagram' },
+    ],
   },
 ];
 
