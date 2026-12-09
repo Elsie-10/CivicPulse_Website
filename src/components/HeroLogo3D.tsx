@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
-import { RotateCcw, Layers } from 'lucide-react';
+import { Layers } from 'lucide-react';
 
 interface HeroLogo3DProps {
   brandName?: string;
@@ -221,7 +221,6 @@ export function HeroLogo3D({ brandName = 'CivicPulse', logoImageUrl }: HeroLogo3
     autoSpin: true,
     pointerX: 0,
     pointerY: 0,
-    resetCameraRequested: false,
   });
 
   useEffect(() => {
@@ -350,11 +349,6 @@ export function HeroLogo3D({ brandName = 'CivicPulse', logoImageUrl }: HeroLogo3
     controls.minPolarAngle = Math.PI * 0.25;
     controls.maxPolarAngle = Math.PI * 0.75;
 
-    const onControlsStart = () => {
-      stateRef.current.resetCameraRequested = false;
-    };
-    controls.addEventListener('start', onControlsStart);
-
     if (!isSoftwareGl) {
       renderer.compile(scene, camera);
     }
@@ -442,16 +436,6 @@ export function HeroLogo3D({ brandName = 'CivicPulse', logoImageUrl }: HeroLogo3
         orbitRing.rotation.z = elapsed * 0.12;
       }
 
-      if (stateRef.current.resetCameraRequested) {
-        camera.position.x = THREE.MathUtils.damp(camera.position.x, defaultCamPos.x, 5, delta);
-        camera.position.y = THREE.MathUtils.damp(camera.position.y, defaultCamPos.y, 5, delta);
-        camera.position.z = THREE.MathUtils.damp(camera.position.z, defaultCamPos.z, 5, delta);
-        if (camera.position.distanceTo(defaultCamPos) < 0.02) {
-          camera.position.copy(defaultCamPos);
-          stateRef.current.resetCameraRequested = false;
-        }
-      }
-
       controls.update();
       renderer.render(scene, camera);
 
@@ -471,7 +455,6 @@ export function HeroLogo3D({ brandName = 'CivicPulse', logoImageUrl }: HeroLogo3
       resizeObserver.disconnect();
       container.removeEventListener('pointermove', onPointerMove);
       container.removeEventListener('pointerleave', onPointerLeave);
-      controls.removeEventListener('start', onControlsStart);
       controls.dispose();
 
       logoMedallion.disposables.forEach((d) => d.dispose());
@@ -488,12 +471,6 @@ export function HeroLogo3D({ brandName = 'CivicPulse', logoImageUrl }: HeroLogo3
     };
   }, []);
 
-  const handleResetView = () => {
-    stateRef.current.resetCameraRequested = true;
-    setExploded(false);
-    setAutoSpin(true);
-  };
-
   return (
     <div className="group relative w-full h-[420px] sm:h-[480px] lg:h-[540px] select-none">
       {/* Dedicated WebGL Mount Container */}
@@ -506,9 +483,8 @@ export function HeroLogo3D({ brandName = 'CivicPulse', logoImageUrl }: HeroLogo3
         }}
       />
 
-      {/* Compact Bottom Controls Bar (Solid RGBA â€” zero backdrop-filter over WebGL) */}
       <div
-        className={`invisible absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#131924]/95 border border-slate-700/70 opacity-0 transition-opacity duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 ${
+        className={`invisible absolute right-4 top-4 flex items-center gap-1.5 rounded-lg border border-slate-700/70 bg-[#131924]/95 p-1.5 opacity-0 transition-opacity duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 ${
           controlsVisible ? 'visible opacity-100' : ''
         }`}
       >
@@ -535,15 +511,6 @@ export function HeroLogo3D({ brandName = 'CivicPulse', logoImageUrl }: HeroLogo3
         >
           <Layers className="w-3.5 h-3.5" aria-hidden="true" />
           <span>{exploded ? 'Assemble' : 'Explode Layers'}</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={handleResetView}
-          aria-label="Reset 3D camera view"
-          className="p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-blue-500"
-        >
-          <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
         </button>
       </div>
 
